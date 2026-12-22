@@ -13,8 +13,12 @@ leaving the window.
 
 ## Download
 
-Grab the latest `.zip` from the [Releases page](../../releases), unzip it, and drag
-**Eject Helper** to your Applications folder.
+> **A signed, notarized download is on the way.** Until it lands, build it yourself with the
+> one command under [Building from source](#building-from-source). It takes a few seconds and
+> needs only Xcode's command line tools.
+
+Once released: grab the latest `.zip` from the [Releases page](../../releases), unzip it, and
+drag **Eject Helper** to your Applications folder.
 
 Requires macOS 14 (Sonoma) or later. Universal build - runs natively on Apple Silicon and Intel.
 
