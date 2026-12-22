@@ -33,6 +33,19 @@ inspecting and quitting other processes. Developer ID is the correct channel for
    Once it exists, `build.sh` picks it up automatically and signs with hardened runtime and a
    secure timestamp, both of which notarization requires.
 
+3. Store your App Store Connect API key once, so later releases need no credentials on the
+   command line:
+
+   ```bash
+   xcrun notarytool store-credentials "notary" \
+     --key ~/.appstoreconnect/private_keys/AuthKey_XXXXXXXXXX.p8 \
+     --key-id XXXXXXXXXX \
+     --issuer <issuer-id>
+   ```
+
+   The key id and issuer id are on the App Store Connect
+   [Integrations → Keys](https://appstoreconnect.apple.com/access/integrations/api) page.
+
 ## Cutting a release
 
 ```bash
@@ -51,20 +64,15 @@ Zip it the way the notary service expects, submit, and staple the ticket to the 
 ```bash
 ditto -c -k --keepParent "build/Eject Helper.app" "build/EjectHelper.zip"
 
-xcrun notarytool submit "build/EjectHelper.zip" \
-  --key ~/.appstoreconnect/private_keys/AuthKey_XXXXXXXXXX.p8 \
-  --key-id XXXXXXXXXX \
-  --issuer "<issuer-id>" \
-  --wait
+xcrun notarytool submit "build/EjectHelper.zip" --keychain-profile "notary" --wait
 
 xcrun stapler staple "build/Eject Helper.app"
 ```
 
-Replace the key id and issuer id with your own App Store Connect API key details. If
-notarization fails, read the log it points to:
+If notarization fails, read the log it points to:
 
 ```bash
-xcrun notarytool log <submission-id> --key ... --key-id ... --issuer ...
+xcrun notarytool log <submission-id> --keychain-profile "notary"
 ```
 
 **Re-zip after stapling.** The ticket is attached to the `.app`, so the zip you submitted does

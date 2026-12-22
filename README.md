@@ -13,12 +13,11 @@ leaving the window.
 
 ## Download
 
-> **A signed, notarized download is on the way.** Until it lands, build it yourself with the
-> one command under [Building from source](#building-from-source). It takes a few seconds and
-> needs only Xcode's command line tools.
+Grab `EjectHelper.zip` from the [Releases page](../../releases), unzip it, and drag
+**Eject Helper** to your Applications folder. That is the whole installation.
 
-Once released: grab the latest `.zip` from the [Releases page](../../releases), unzip it, and
-drag **Eject Helper** to your Applications folder.
+The app is signed with a Developer ID certificate and notarized by Apple, so it opens normally
+with no security warnings and no trips through System Settings.
 
 Requires macOS 14 (Sonoma) or later. Universal build - runs natively on Apple Silicon and Intel.
 
